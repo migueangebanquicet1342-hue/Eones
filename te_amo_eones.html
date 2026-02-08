@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te amo eones ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+.pantalla{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.oculta{display:none;}
+
+.arbol{
+  font-size:80px;
+  animation: latir 2s infinite;
+}
+
+@keyframes latir{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+button{
+  margin-top:20px;
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+}
+
+#contador{
+  margin-top:15px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="pantallaInicio" class="pantalla">
+  <h1>Para ti, María Fernanda ❤️</h1>
+  <button onclick="mostrarAmor()">Tocar aquí 💖</button>
+</div>
+
+<div id="pantallaAmor" class="pantalla oculta">
+  <div class="arbol">🌳❤️</div>
+  <h2>Te amo eones…</h2>
+  <div id="contador"></div>
+  <button onclick="mostrarPregunta()">Continuar 💌</button>
+</div>
+
+<div id="pantallaPregunta" class="pantalla oculta">
+  <h2>¿Quieres ser mi San Valentín? 💖</h2>
+  <button onclick="mostrarFinal()">Sí 💖</button>
+  <button onclick="mostrarFinal()">Obvio sí 😍</button>
+</div>
+
+<div id="pantallaFinal" class="pantalla oculta">
+  <h2>
+  Desde el 21 de octubre de 2023 mi mundo cambió para siempre.<br><br>
+  Gracias por existir, por tu sonrisa y por el amor tan bonito que me das.<br><br>
+  Te amo más de lo que las palabras pueden explicar…  
+  y quiero seguir eligiéndote toda la vida ❤️
+  </h2>
+</div>
+
+<script>
+function mostrarAmor(){
+  document.getElementById("pantallaInicio").classList.add("oculta");
+  document.getElementById("pantallaAmor").classList.remove("oculta");
+}
+
+function mostrarPregunta(){
+  document.getElementById("pantallaAmor").classList.add("oculta");
+  document.getElementById("pantallaPregunta").classList.remove("oculta");
+}
+
+function mostrarFinal(){
+  document.getElementById("pantallaPregunta").classList.add("oculta");
+  document.getElementById("pantallaFinal").classList.remove("oculta");
+}
+
+const inicioFecha = new Date("2023-10-21T00:00:00");
+
+function actualizar(){
+  const ahora = new Date();
+  const diff = ahora - inicioFecha;
+
+  const segundos = Math.floor(diff/1000)%60;
+  const minutos = Math.floor(diff/1000/60)%60;
+  const horas = Math.floor(diff/1000/60/60)%24;
+  const dias = Math.floor(diff/1000/60/60/24)%30;
+  const meses = Math.floor(diff/1000/60/60/24/30)%12;
+  const años = Math.floor(diff/1000/60/60/24/365);
+
+  document.getElementById("contador").innerHTML =
+    "Este es el tiempo que llevo amándote:<br><br>" +
+    años+" años, "+meses+" meses, "+dias+" días<br>" +
+    horas+" horas, "+minutos+" minutos, "+segundos+" segundos ❤️";
+}
+
+setInterval(actualizar,1000);
+actualizar();
+</script>
+
+</body>
+</html>
